@@ -1,0 +1,38 @@
+{
+    "name": "nProxy",
+    "version": "1.0.0",
+    "description": "nProxy",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/MRNafisiA/nProxy.git"
+    },
+    "author": {
+        "name": "Mohammad Reza Nafisi Asl",
+        "email": "mnafisiasl@gmail.com"
+    },
+    "scripts": {
+        "run-dev": "bun --watch run ./src/index.ts",
+        "build": "tsc --build tsconfig.prd.json && webpack -c webpack.config.js",
+        "build-se-windows": "bun build --compile --target=bun-windows-x64 src/index.ts --outfile build/nProxy.exe",
+        "build-se-linux": "bun build --compile --target=bun-linux-x64 src/index.ts --outfile build/nProxy-linux",
+        "build-se-mac-intel": "bun build --compile --target=bun-darwin-x64 src/index.ts --outfile build/nProxy-mac-intel",
+        "build-se-mac-silicon": "bun build --compile --target=bun-darwin-arm64 src/index.ts --outfile build/nProxy-mac-silicon"
+    },
+    "dependencies": {
+        "ws": "8.18.0",
+        "@pondwader/socks5-server": "1.0.10"
+    },
+    "devDependencies": {
+        "@types/node": "^22.15.18",
+        "@types/ws": "^8.5.11",
+        "typescript": "5.9.3",
+        "prettier": "^3.3.3",
+        "eslint": "^9.39.2",
+        "eslint-config-prettier": "^9.1.0",
+        "@typescript-eslint/eslint-plugin": "^8.54.0",
+        "@typescript-eslint/parser": "^8.54.0",
+        "webpack": "^5.99.6",
+        "webpack-cli": "^5.1.4",
+        "@babel/preset-env": "^7.26.0"
+    }
+}
